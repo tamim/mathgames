@@ -418,6 +418,185 @@
     .footer a { color: var(--accent); text-decoration: none; }
     .footer a:hover { text-decoration: underline; }
 
+    /* Streak + personal-best pace bar */
+    .pace { margin: -10px 0 4px; }
+    .pace-labels {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 6px;
+    }
+    .streak-label { font-weight: 600; transition: color 0.2s ease; }
+    .streak-label.hot { color: #ffd166; }
+    .streak-label.blazing { color: #ff9f5c; }
+    .pace-track {
+      position: relative;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+    }
+    .pace-fill {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 0;
+      border-radius: 999px;
+      background: #7f8fb0;
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+    .pace-fill.ahead { background: var(--accent); }
+    .pace-ghost {
+      position: absolute;
+      top: -4px; bottom: -4px;
+      width: 3px;
+      margin-left: -1px;
+      border-radius: 2px;
+      background: #ffffff;
+      opacity: 0.75;
+      left: 0;
+      transition: left 1s linear;
+    }
+    .pb-note { font-size: 14px; font-weight: 600; color: #ffd166; margin-bottom: 6px; min-height: 0; }
+
+    /* Review: slow wins + drill buttons */
+    .review-section-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+      margin: 18px 0 10px;
+    }
+    .mistake-card.is-mistake { border-left: 3px solid var(--warn); }
+    .mistake-card.is-slow { border-left: 3px solid var(--tip-border); }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .time-pill {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--tip-bg);
+      color: var(--tip-text);
+      white-space: nowrap;
+    }
+    .card-actions { text-align: right; margin-top: 10px; }
+    button.small {
+      width: auto;
+      padding: 8px 14px;
+      font-size: 14px;
+    }
+
+    /* Drill screen */
+    .drill-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+    .drill-head h2 { margin: 0; }
+    .drill-progress { font-size: 14px; color: var(--text-dim); font-weight: 600; white-space: nowrap; }
+    .drill-done { text-align: center; padding: 10px 0 4px; }
+    .drill-done .big { font-size: 40px; margin-bottom: 6px; }
+
+    /* Benchmark result: unit line + recent-runs chart */
+    .final-unit { font-size: 14px; color: var(--text-dim); margin: -6px 0 6px; }
+    .bench-history {
+      margin: 0 0 18px;
+      padding: 14px 14px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .bh-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-dim);
+      margin-bottom: 6px;
+    }
+    .bh-plot {
+      display: flex;
+      gap: 2px;
+      height: 130px;
+      padding-top: 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .bh-col {
+      flex: 1;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      cursor: default;
+      outline: none;
+    }
+    .bh-bar {
+      width: 60%;
+      max-width: 28px;
+      min-height: 2px;
+      border-radius: 4px 4px 0 0;
+      background: rgba(0, 255, 204, 0.32);
+      transition: background-color 0.15s ease;
+    }
+    .bh-col.is-latest .bh-bar { background: var(--accent); }
+    .bh-col:hover .bh-bar, .bh-col:focus-visible .bh-bar { background: rgba(0, 255, 204, 0.6); }
+    .bh-col.is-latest:hover .bh-bar, .bh-col.is-latest:focus-visible .bh-bar { background: #5cffd9; }
+    .bh-val {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .bh-tip {
+      display: none;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      white-space: nowrap;
+      padding: 6px 9px;
+      border-radius: 6px;
+      background: #0d1a36;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+      color: var(--text);
+      font-size: 12px;
+      pointer-events: none;
+    }
+    .bh-col.tip-left .bh-tip { left: 0; transform: none; }
+    .bh-col.tip-right .bh-tip { left: auto; right: 0; transform: none; }
+    .bh-col:hover .bh-tip, .bh-col:focus-visible .bh-tip { display: block; }
+    .bh-axis { display: flex; gap: 2px; margin-top: 5px; }
+    .bh-axis span {
+      flex: 1;
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-dim);
+      white-space: nowrap;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
     /* Hide spinner buttons on number input (cosmetic; we use inputmode anyway) */
     input[type=number]::-webkit-outer-spin-button,
     input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
@@ -447,6 +626,14 @@
     </div>
 
     <div class="field">
+      <label for="game-mode">Mode</label>
+      <select id="game-mode">
+        <option value="sprint" selected>Sprint · scored game with streak bonuses</option>
+        <option value="bench">Benchmark · 60-second progress check</option>
+      </select>
+    </div>
+
+    <div class="field" id="duration-field">
       <label for="game-duration">Game duration</label>
       <select id="game-duration">
         <option value="60">1 minute</option>
@@ -460,7 +647,7 @@
     <div class="toggle-row">
       <div>
         <div class="label-text">Sound</div>
-        <div class="label-hint">Plays a chime at game end.</div>
+        <div class="label-hint">Chimes for answers (rising with your streak) and at game end.</div>
       </div>
       <div class="switch on" id="sound-switch" role="switch" aria-checked="true" tabindex="0"></div>
     </div>
@@ -468,7 +655,10 @@
     <h2>Rules</h2>
     <ul class="rules">
       <li>Answer as many as you can before time runs out</li>
-      <li>Correct: <strong>+3</strong> · Incorrect: <strong>−1</strong></li>
+      <li class="sprint-only">Correct: <strong>+3</strong> · Incorrect: <strong>−1</strong></li>
+      <li class="sprint-only">Streak bonus: <strong>5 in a row → +5</strong> each · <strong>10 in a row → +6</strong> each</li>
+      <li class="bench-only" style="display:none;">Always <strong>60 seconds</strong>, with the same mix of question types every time (fresh numbers)</li>
+      <li class="bench-only" style="display:none;">No bonuses: measures <strong>correct answers per minute</strong> and <strong>accuracy</strong>, and saves your recent runs so you can see progress</li>
       <li id="operations-list">Mix of arithmetic and insight questions</li>
       <li>Press <strong>Enter</strong> to submit</li>
     </ul>
@@ -481,9 +671,19 @@
   <!-- Game Screen -->
   <div class="panel" id="game-screen" style="display:none;">
     <div class="stats">
-      <div class="stat-pill score">Score <span id="score">0</span></div>
+      <div class="stat-pill score"><span id="score-label">Score</span> <span id="score">0</span></div>
       <button class="sound-btn" id="sound-btn-game" onclick="toggleSound()" title="Toggle sound" aria-label="Toggle sound">🔇</button>
       <div class="stat-pill timer">⏱ <span id="timer">3:00</span></div>
+    </div>
+    <div class="pace">
+      <div class="pace-labels">
+        <span class="streak-label" id="streak-label">Streak 0</span>
+        <span id="pb-label">Your best: —</span>
+      </div>
+      <div class="pace-track" id="pace-track" title="Bar: your score. White line: your personal-best pace (your best score spread evenly across the game, so an estimate).">
+        <div class="pace-fill" id="pace-fill"></div>
+        <div class="pace-ghost" id="pace-ghost"></div>
+      </div>
     </div>
     <div class="question" id="question"></div>
     <input type="number" id="answer" placeholder="Your answer" inputmode="decimal" autocomplete="off">
@@ -496,20 +696,24 @@
   <div class="panel" id="result-screen" style="display:none;">
     <div class="verdict" id="verdict"></div>
     <div class="final-score" id="final-score">0</div>
+    <div class="final-unit" id="final-unit" style="display:none;">correct per minute</div>
     <div class="final-meta" id="final-meta"></div>
+    <div class="pb-note" id="pb-note"></div>
 
     <div class="result-stats">
       <div class="stat-box"><span class="num" id="correct-count">0</span><div class="label">Correct</div></div>
       <div class="stat-box warn"><span class="num" id="incorrect-count">0</span><div class="label">Incorrect</div></div>
       <div class="stat-box"><span class="num" id="total-count">0</span><div class="label">Total</div></div>
       <div class="stat-box"><span class="num" id="accuracy">0%</span><div class="label">Accuracy</div></div>
-      <div class="stat-box"><span class="num" id="qpm">0</span><div class="label">Per minute</div></div>
+      <div class="stat-box"><span class="num" id="qpm">0</span><div class="label">Correct / min</div></div>
       <div class="stat-box"><span class="num" id="avg-time">0s</span><div class="label">Avg time</div></div>
     </div>
 
-    <div class="button-row">
+    <div class="bench-history" id="bench-history" style="display:none;"></div>
+
+    <div class="button-row" id="result-buttons">
       <button onclick="showMistakeReview()" id="review-btn">Review mistakes</button>
-      <button class="secondary" onclick="showLeaderboard()">Leaderboard</button>
+      <button class="secondary" id="results-lb-btn" onclick="showLeaderboard()">Leaderboard</button>
     </div>
     <div style="height:8px;"></div>
     <button class="ghost" onclick="resetGame()">Play again</button>
@@ -517,10 +721,35 @@
 
   <!-- Mistake Review Screen -->
   <div class="panel" id="review-screen" style="display:none;">
-    <h1>Review your mistakes</h1>
-    <p class="final-meta" style="margin-top:-8px;">Each tip shows a faster way to think about the problem.</p>
+    <h1>Speed &amp; accuracy coach</h1>
+    <p class="final-meta" style="margin-top:-8px;">Each tip shows a faster way to think, including for your slowest correct answers.</p>
     <div id="mistake-list"></div>
     <button class="ghost" onclick="backToResult()">← Back to results</button>
+  </div>
+
+  <!-- Drill Screen ("Try 3 like this") -->
+  <div class="panel" id="drill-screen" style="display:none;">
+    <div class="drill-head">
+      <h2 id="drill-title">Practice</h2>
+      <span class="drill-progress" id="drill-progress">1 of 3</span>
+    </div>
+    <div id="drill-active">
+      <div class="question" id="drill-question"></div>
+      <input type="number" id="drill-answer" placeholder="Your answer" inputmode="decimal" autocomplete="off">
+      <div style="height:10px;"></div>
+      <button id="drill-submit" onclick="checkDrill()">Check</button>
+      <div class="feedback" id="drill-feedback"></div>
+    </div>
+    <div id="drill-finished" class="drill-done" style="display:none;">
+      <div class="big">🎯</div>
+      <div class="verdict" id="drill-summary"></div>
+      <div class="button-row">
+        <button onclick="startDrill(drillGen, drillTopic)">Try 3 more</button>
+        <button class="secondary" onclick="backToReview()">Back to review</button>
+      </div>
+    </div>
+    <div style="height:10px;"></div>
+    <button class="ghost" id="drill-back" onclick="backToReview()">← Back to review</button>
   </div>
 
   <!-- Leaderboard Screen -->
@@ -552,28 +781,86 @@
   let totalAnswered = 0;
   let gradeLevel = 5;
   let playerName = "";
-  let mistakes = []; // {text, userAnswer, correctAnswer, tip, topic}
+  let mistakes = []; // {q, userAnswer}
   let responseTimes = []; // ms
+  let answerLog = [];   // every answer this game: {q, userAnswer, isCorrect, ms}
+  let slowWins = [];    // computed at game end: slowest correct answers
+  let streak = 0;
+  let bestStreak = 0;
+  let personalBest = null; // this player's best score for the current level + duration
   let soundEnabled = false;
   let lastNewLeaderboardIdx = -1;
   let leaderboardOrigin = 'result'; // 'result' or 'intro'
   let wrongAnswerTimeout = null;     // tracks the 900ms pause timer
   let awaitingNext = false;          // true while we're holding for the next question
   let gameStartedAt = 0;             // wall-clock ms when current game started
+  let gameRunning = false;           // false before start and after endGame (guards late input)
   let seenQuestions = new Set();     // question texts already used in this game
 
   // ===== Persistence =====
   const LS_SOUND = 'tlms_sound';
   const LS_LB = 'tlms_lb_v1';
+  const LS_PB = 'tlms_pb_v1';         // { "name|level_duration": bestScore }
+  const LS_SKILLS = 'tlms_skills_v1'; // { name: { generatorKey: {a: attempts, e: errors, s: slow} } }
 
+  function readJSON(key) {
+    try { return JSON.parse(localStorage.getItem(key) || '{}'); }
+    catch (e) { return {}; }
+  }
+  function writeJSON(key, obj) {
+    try { localStorage.setItem(key, JSON.stringify(obj)); }
+    catch (e) { /* quota */ }
+  }
+  const playerKey = () => (playerName || 'Player').trim().toLowerCase();
+
+  function getPersonalBest(level, duration) {
+    const v = readJSON(LS_PB)[playerKey() + '|' + lbKey(level, duration)];
+    return typeof v === 'number' ? v : null;
+  }
+  function setPersonalBest(level, duration, value) {
+    const all = readJSON(LS_PB);
+    all[playerKey() + '|' + lbKey(level, duration)] = value;
+    writeJSON(LS_PB, all);
+  }
+
+  // Benchmark history per player and level: [{t: ISO date, c: correct, n: attempted}], oldest first.
+  const LS_BENCH = 'tlms_bench_v1';
+  function getBenchHistory(level) {
+    const v = readJSON(LS_BENCH)[playerKey() + '|' + level];
+    return Array.isArray(v) ? v : [];
+  }
+  function saveBenchRun(level, run) {
+    const all = readJSON(LS_BENCH);
+    const key = playerKey() + '|' + level;
+    const list = Array.isArray(all[key]) ? all[key] : [];
+    list.push(run);
+    all[key] = list.slice(-30);
+    writeJSON(LS_BENCH, all);
+    return all[key];
+  }
+
+  // Weak-spot stats per player and question type. Counts are halved once a type
+  // passes 40 attempts so that recent games matter more than old ones.
+  function getSkillStats() {
+    return readJSON(LS_SKILLS)[playerKey()] || {};
+  }
+  function saveSkillStats(stats) {
+    const all = readJSON(LS_SKILLS);
+    all[playerKey()] = stats;
+    writeJSON(LS_SKILLS, all);
+  }
+
+  // Storage can be blocked (privacy settings, some embedded views). Never let that
+  // throw: the game must still work, it just won't remember settings.
   function loadSoundPref() {
-    const v = localStorage.getItem(LS_SOUND);
+    let v = null;
+    try { v = localStorage.getItem(LS_SOUND); } catch (e) { /* storage blocked */ }
     // Default ON — only off if the user has explicitly turned it off.
     soundEnabled = (v === null) ? true : (v === '1');
     updateSoundUI();
   }
   function saveSoundPref() {
-    localStorage.setItem(LS_SOUND, soundEnabled ? '1' : '0');
+    try { localStorage.setItem(LS_SOUND, soundEnabled ? '1' : '0'); } catch (e) { /* storage blocked */ }
   }
 
   function getAllLeaderboards() {
@@ -616,6 +903,7 @@
     soundEnabled = !soundEnabled;
     saveSoundPref();
     updateSoundUI();
+    if (soundEnabled) primeAudio(); // unlock audio in this gesture
   }
 
   // Single shared AudioContext — creating one per game leaks (browsers cap at ~6).
@@ -632,6 +920,59 @@
       sharedAudioCtx.resume().catch(() => {});
     }
     return sharedAudioCtx;
+  }
+
+  // Browsers (especially Safari/iOS) require AudioContext creation/resume to happen
+  // INSIDE a user gesture handler. Lazy-creating it later from a setInterval callback
+  // (e.g. when the timer expires) leaves the context suspended and the chime silent.
+  // primeAudio() must be called from a click/keydown handler — Start button or sound toggle.
+  function primeAudio() {
+    if (!soundEnabled) return;
+    const ctx = getAudioContext();
+    if (!ctx) return;
+    // Play a near-silent tick to fully unlock the context.
+    try {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(ctx.currentTime);
+      osc.stop(ctx.currentTime + 0.01);
+    } catch (e) { /* ignore */ }
+  }
+
+  // Short feedback blips. Correct answers rise in pitch with the streak (up to an octave).
+  function playAnswerSound(isCorrect, streakVal = 0) {
+    if (!soundEnabled) return;
+    const ctx = getAudioContext();
+    if (!ctx) return;
+    try {
+      const t = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      if (isCorrect) {
+        const freq = 523.25 * Math.pow(2, Math.min(streakVal, 12) / 12);
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, t);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.25, t + 0.08);
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(0.12, t + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.13);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.14);
+      } else {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(220, t);
+        osc.frequency.linearRampToValueAtTime(150, t + 0.18);
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(0.14, t + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.23);
+      }
+    } catch (e) { /* ignore */ }
   }
 
   function playEndSound(scoreVal) {
@@ -734,10 +1075,40 @@
     return { text: `${n1} − ${n2} = ?`, answer: ans, tip, topic: 'subtraction' };
   }
 
+  // A times-table fact strategy, chosen from whichever factor has the friendliest trick.
+  function tablesTip(a, b) {
+    const ans = a * b;
+    const has = (k) => a === k || b === k;
+    const other = (k) => (a === k ? b : a);
+    if (has(10)) return `× 10: ${other(10)} tens = ${ans}.`;
+    if (has(2)) return `× 2 is doubling: double ${other(2)} = ${ans}.`;
+    if (has(5)) { const n = other(5); return `× 5 is half of × 10: ${n} × 10 = ${n * 10}, half of that is ${ans}.`; }
+    if (has(4)) { const n = other(4); return `× 4 is double, double: ${n} → ${n * 2} → ${ans}.`; }
+    if (has(9)) { const n = other(9); return `× 9 is × 10 take away one group: ${n * 10} − ${n} = ${ans}.`; }
+    if (has(11) && other(11) <= 9) { const n = other(11); return `× 11 for a single digit: write ${n} twice → ${ans}.`; }
+    if (has(11)) { const n = other(11); return `× 11 is × 10 plus one more group: ${n * 10} + ${n} = ${ans}.`; }
+    if (has(3)) { const n = other(3); return `× 3 is double plus one more: ${n * 2} + ${n} = ${ans}.`; }
+    if (has(12)) { const n = other(12); return `× 12 is × 10 plus × 2: ${n * 10} + ${n * 2} = ${ans}.`; }
+    if (has(6)) { const n = other(6); return `× 6 is × 5 plus one more group: ${n * 5} + ${n} = ${ans}.`; }
+    if (has(8)) { const n = other(8); return `× 8 is double, double, double: ${n} → ${n * 2} → ${n * 4} → ${ans}.`; }
+    // only 7 × 7 is left
+    return `× 7 is × 5 plus × 2: ${a * 5} + ${a * 2} = ${ans}.`;
+  }
+
   function qMultiplication(grade) {
     let n1, n2;
-    if (grade <= 4) { n1 = rand(2, 12); n2 = rand(2, 12); }
-    else if (grade === 5) {
+    if (grade <= 3) {
+      // Year 3–4 core tables: 2, 3, 4, 5 and 10
+      const t = pick([2, 3, 4, 5, 10]);
+      const n = rand(2, 10);
+      [n1, n2] = Math.random() < 0.5 ? [t, n] : [n, t];
+      return { text: `${n1} × ${n2} = ?`, answer: n1 * n2, tip: tablesTip(n1, n2), topic: 'multiplication' };
+    }
+    if (grade === 4) {
+      n1 = rand(2, 12); n2 = rand(2, 12);
+      return { text: `${n1} × ${n2} = ?`, answer: n1 * n2, tip: tablesTip(n1, n2), topic: 'multiplication' };
+    }
+    if (grade === 5) {
       // 2-digit × 1-digit
       n1 = rand(11, 99); n2 = rand(2, 9);
     } else {
@@ -769,11 +1140,15 @@
       return { text: `Remainder when ${dividend} ÷ ${divisor} = ?`, answer: remainder, tip, topic: 'division-remainder' };
     }
     let divisor, quotient;
-    if (grade <= 4) { divisor = rand(2, 9); quotient = rand(2, 10); }
+    if (grade <= 3) { divisor = pick([2, 3, 4, 5, 10]); quotient = rand(2, 10); } // inverse of the core tables
+    else if (grade === 4) { divisor = rand(2, 9); quotient = rand(2, 10); }
     else if (grade === 5) { divisor = rand(2, 12); quotient = rand(2, 15); }
     else { divisor = rand(3, 12); quotient = rand(5, 25); }
     const dividend = divisor * quotient;
-    const tip = `Think: ${divisor} × ? = ${dividend}. Answer: ${quotient}.`;
+    let tip = `Use the times table backwards: ${divisor} × ? = ${dividend}. ${divisor} × ${quotient} = ${dividend}, so the answer is ${quotient}.`;
+    if (divisor === 2) tip = `÷ 2 is halving: half of ${dividend} is ${quotient}.`;
+    else if (divisor === 4) tip = `÷ 4 is halve, then halve again: ${dividend} → ${dividend / 2} → ${quotient}.`;
+    else if (divisor === 10) tip = `÷ 10: how many tens in ${dividend}? ${quotient}.`;
     return { text: `${dividend} ÷ ${divisor} = ?`, answer: quotient, tip, topic: 'division' };
   }
 
@@ -1017,13 +1392,20 @@
     // Pick two fractions with different denominators where one is clearly bigger
     const denoms = [2, 3, 4, 5, 6, 8, 10, 12];
     let a_num, a_den, b_num, b_den, a_val, b_val;
+    // Equal fractions (e.g. 1/2 vs 2/4) must never get through: compare exact cross-products.
+    const valid = () => a_den !== b_den && a_num * b_den !== b_num * a_den && Math.abs(a_val - b_val) >= 0.05;
     let attempts = 0;
     do {
       a_den = pick(denoms); b_den = pick(denoms);
       a_num = rand(1, a_den - 1); b_num = rand(1, b_den - 1);
       a_val = a_num / a_den; b_val = b_num / b_den;
       attempts++;
-    } while ((a_den === b_den || Math.abs(a_val - b_val) < 0.05) && attempts < 8);
+    } while (!valid() && attempts < 50);
+    if (!valid()) {
+      // Guaranteed-valid fallback (practically never reached).
+      [a_num, a_den, b_num, b_den] = Math.random() < 0.5 ? [2, 3, 1, 2] : [1, 2, 2, 3];
+      a_val = a_num / a_den; b_val = b_num / b_den;
+    }
     const aBigger = a_val > b_val;
     const ans = aBigger ? 1 : 2;
     const cross1 = a_num * b_den;
@@ -1040,6 +1422,7 @@
     return {
       text: `Bigger? (1) ${a_num}/${a_den}  (2) ${b_num}/${b_den}  → type 1 or 2`,
       html,
+      reviewHtml: `Bigger? (1) ${frac(a_num, a_den)} &nbsp; (2) ${frac(b_num, b_den)}`,
       answer: ans,
       tip,
       topic: 'fraction-compare',
@@ -1098,36 +1481,157 @@
 
   function qBodmas(grade) {
     // Avoid division (to keep integer answers cleanly).
-    const ops = ['+', '-', '×'];
-    const a = rand(2, 12), b = rand(2, 12), c = rand(2, 12);
-    let expr, ans;
+    const a = rand(2, 12), b = rand(2, 12);
+    let expr, ans, tip;
     const layout = pick([1, 2, 3]);
     if (layout === 1) {
       // a + b × c
+      const c = rand(2, 12);
       expr = `${a} + ${b} × ${c}`;
       ans = a + b * c;
+      tip = `× before +. ${b} × ${c} = ${b*c}. Then ${a} + ${b*c} = ${ans}.`;
     } else if (layout === 2) {
-      // a × b - c  (ensure non-negative for primary)
+      // a × b − c — cap c so the result is strictly positive (never zero, never negative).
+      const ab = a * b;
+      const c = rand(2, Math.min(12, ab - 1));
       expr = `${a} × ${b} − ${c}`;
-      ans = a * b - c;
+      ans = ab - c;
+      tip = `× before −. ${a} × ${b} = ${ab}. Then ${ab} − ${c} = ${ans}.`;
     } else {
       // (a + b) × c
+      const c = rand(2, 12);
       expr = `(${a} + ${b}) × ${c}`;
       ans = (a + b) * c;
+      tip = `Brackets first. ${a} + ${b} = ${a+b}. Then × ${c} = ${ans}.`;
     }
-    let tip;
-    if (layout === 1) tip = `× before +. ${b} × ${c} = ${b*c}. Then ${a} + ${b*c} = ${ans}.`;
-    else if (layout === 2) tip = `× before −. ${a} × ${b} = ${a*b}. Then ${a*b} − ${c} = ${ans}.`;
-    else tip = `Brackets first. ${a} + ${b} = ${a+b}. Then × ${c} = ${ans}.`;
     return { text: `${expr} = ?`, answer: ans, tip, topic: 'bodmas' };
   }
 
-  // Topic pool by level
+  // Add a 1-digit number that crosses the next ten: 47 + 8 → 47 + 3 + 5.
+  function qBridge10(grade) {
+    const tens = grade <= 3 ? rand(1, 8) * 10 : rand(10, 49) * 10;
+    const ones = rand(5, 9);
+    const a = tens + ones;
+    const toTen = 10 - ones;
+    const b = rand(toTen + 1, 9);
+    const ans = a + b;
+    const tip = `Bridge through ${tens + 10}: split ${b} into ${toTen} + ${b - toTen}. ${a} + ${toTen} = ${tens + 10}, then + ${b - toTen} = ${ans}.`;
+    return { text: `${a} + ${b} = ?`, answer: ans, tip, topic: 'bridge10' };
+  }
+
+  // Subtraction where the numbers sit either side of a ten (or hundred): count up instead.
+  function qCountUp(grade) {
+    let mid, low, high;
+    if (grade <= 3) {
+      mid = rand(3, 9) * 10;
+      low = mid - rand(2, 6);
+      high = mid + rand(3, 15);
+    } else {
+      mid = rand(2, 9) * 100;
+      low = mid - rand(3, 40);
+      high = mid + rand(5, 60);
+    }
+    const ans = high - low;
+    const tip = `Count up from ${low}: +${mid - low} reaches ${mid}, then +${high - mid} reaches ${high}. Total jump: ${mid - low} + ${high - mid} = ${ans}.`;
+    return { text: `${high} − ${low} = ?`, answer: ans, tip, topic: 'countup' };
+  }
+
+  // Keep both sides equal without working either side out.
+  function qBalance(grade) {
+    const kinds = grade <= 4 ? ['add'] : grade === 5 ? ['add', 'sub'] : ['add', 'sub', 'mul'];
+    const kind = pick(kinds);
+    const signed = (n) => (n > 0 ? `+${n}` : `${n}`);
+    if (kind === 'add') {
+      const a = rand(25, grade <= 4 ? 65 : 180);
+      const b = rand(18, grade <= 4 ? 48 : 150);
+      const s = pick([-3, -2, -1, 1, 2, 3]);
+      const ans = b - s;
+      const tip = `No need to add! ${a} → ${a + s} is a change of ${signed(s)}, so the other number changes by ${signed(-s)}: ${b} → ${ans}.`;
+      return { text: `${a} + ${b} = ${a + s} + ?`, answer: ans, tip, topic: 'balance' };
+    }
+    if (kind === 'sub') {
+      const b = rand(14, 60);
+      const a = b + rand(20, 120);
+      const s = pick([-4, -3, -2, -1, 1, 2, 3, 4]);
+      const ans = b + s;
+      const tip = `A difference stays the same if both numbers move together. ${a} → ${a + s} is ${signed(s)}, so ${b} also moves ${signed(s)} → ${ans}.`;
+      return { text: `${a} − ${b} = ${a + s} − ?`, answer: ans, tip, topic: 'balance' };
+    }
+    // mul: halve one factor, double the other
+    const a = rand(6, 25) * 2;
+    const b = rand(3, 15);
+    if (Math.random() < 0.5) {
+      const ans = b * 2;
+      const tip = `${a} was halved to ${a / 2}, so ${b} must be doubled to keep the product equal: ${ans}.`;
+      return { text: `${a} × ${b} = ${a / 2} × ?`, answer: ans, tip, topic: 'balance' };
+    }
+    const c = b * 2;
+    const ans = a / 2;
+    const tip = `${b} was doubled to ${c}, so ${a} must be halved to keep the product equal: ${ans}.`;
+    return { text: `${a} × ${b} = ? × ${c}`, answer: ans, tip, topic: 'balance' };
+  }
+
+  // 2-digit × 11: write the digits apart and put their sum in the middle.
+  function qTimes11(grade) {
+    let d1, d2;
+    if (grade <= 5) {
+      d1 = rand(1, 8);
+      d2 = rand(1, 9 - d1); // digit sum ≤ 9 → no carrying
+    } else {
+      d1 = rand(2, 9);
+      d2 = rand(1, 9);
+    }
+    const n = d1 * 10 + d2;
+    const ans = n * 11;
+    const sum = d1 + d2;
+    const tip = sum < 10
+      ? `Write ${d1} _ ${d2} and put ${d1} + ${d2} = ${sum} in the middle → ${ans}.`
+      : `Write ${d1} _ ${d2}. Middle is ${d1} + ${d2} = ${sum}: write ${sum - 10} and carry 1 onto the ${d1} → ${ans}.`;
+    return {
+      text: Math.random() < 0.5 ? `${n} × 11 = ?` : `11 × ${n} = ?`,
+      answer: ans, tip, topic: 'times11'
+    };
+  }
+
+  // Spot the common factor: 7 × 14 + 3 × 14 = 10 × 14.
+  function qCommonFactor(grade) {
+    let a, b, f, op, groups;
+    const r = Math.random();
+    if (grade <= 5 || r < 0.5) {
+      a = rand(3, 7); b = 10 - a; f = rand(12, grade <= 5 ? 29 : 49); op = '+'; groups = 10;
+    } else if (r < 0.75) {
+      a = rand(21, 79); b = 100 - a; f = rand(3, 9); op = '+'; groups = 100;
+    } else {
+      a = rand(11, 19); b = a - 10; f = rand(6, 25); op = '−'; groups = 10;
+    }
+    const ans = groups * f;
+    const tip = `Both parts are groups of ${f}. ${a} ${op} ${b} = ${groups} groups, so ${groups} × ${f} = ${ans}. No need to multiply each part!`;
+    return { text: `${a} × ${f} ${op} ${b} × ${f} = ?`, answer: ans, tip, topic: 'common-factor' };
+  }
+
+  // Topic pool by level (repeats = more frequent)
   const POOL = {
-    3: ['addition', 'addition', 'subtraction', 'subtraction', 'complement', 'halvesdoubles'],
-    4: ['addition', 'subtraction', 'multiplication', 'multiplication', 'complement', 'halvesdoubles', 'square'],
-    5: ['addition', 'subtraction', 'multiplication', 'division', 'fractions', 'complement', 'halvesdoubles', 'square', 'mental25', 'percentage', 'pattern', 'fractioncompare', 'bodmas', 'fracdecpct', 'fracdecpct'],
-    6: ['addition', 'subtraction', 'multiplication', 'division', 'fractions', 'halvesdoubles', 'square', 'mental25', 'mental99', 'percentage', 'pattern', 'fractioncompare', 'bodmas', 'bodmas', 'fracdecpct', 'fracdecpct']
+    3: ['addition', 'bridge10', 'subtraction', 'countup', 'complement', 'halvesdoubles', 'multiplication', 'multiplication', 'division'],
+    4: ['addition', 'bridge10', 'subtraction', 'countup', 'multiplication', 'multiplication', 'division', 'complement', 'halvesdoubles', 'square', 'balance'],
+    5: ['addition', 'subtraction', 'multiplication', 'division', 'fractions', 'complement', 'halvesdoubles', 'square', 'mental25', 'percentage', 'pattern', 'fractioncompare', 'bodmas', 'fracdecpct', 'fracdecpct', 'balance', 'times11', 'commonfactor'],
+    6: ['addition', 'subtraction', 'multiplication', 'division', 'fractions', 'halvesdoubles', 'square', 'mental25', 'mental99', 'percentage', 'pattern', 'fractioncompare', 'bodmas', 'bodmas', 'fracdecpct', 'fracdecpct', 'balance', 'times11', 'commonfactor']
+  };
+
+  // Friendly names used for the "Try 3 like this" drill heading.
+  const TOPIC_NAMES = {
+    addition: 'Addition', subtraction: 'Subtraction', multiplication: 'Multiplication',
+    division: 'Division', fractions: 'Fractions', complement: 'Number bonds',
+    halvesdoubles: 'Halves & doubles', square: 'Squares', mental25: '× 25 trick',
+    mental99: '× 99 / × 101 trick', percentage: 'Percentages', pattern: 'Number patterns',
+    fractioncompare: 'Comparing fractions', bodmas: 'Order of operations',
+    fracdecpct: 'Fractions ↔ decimals ↔ %', bridge10: 'Bridging through 10',
+    countup: 'Counting up to subtract', balance: 'Balancing both sides',
+    times11: '× 11 trick', commonfactor: 'Common factor',
+  };
+  // Where one generator covers several sub-skills, name the specific one.
+  const SUBTOPIC_NAMES = {
+    'fractions-of': 'Fraction of a number', 'fractions-equiv': 'Equivalent fractions',
+    'division-remainder': 'Remainders', 'mental-99': '× 99 trick', 'mental-101': '× 101 trick',
   };
 
   const GENERATORS = {
@@ -1146,51 +1650,208 @@
     fractioncompare: qFractionCompare,
     bodmas: qBodmas,
     fracdecpct: qFracDecPct,
+    bridge10: qBridge10,
+    countup: qCountUp,
+    balance: qBalance,
+    times11: qTimes11,
+    commonfactor: qCommonFactor,
   };
+
+  // Build one question from a generator and tag it with that generator's key.
+  function makeQuestion(genKey) {
+    const q = GENERATORS[genKey](gradeLevel);
+    q.gen = genKey;
+    return q;
+  }
+
+  // Weak-spot weighting, loaded once per game from this player's saved stats.
+  // A question type the player often gets wrong (or answers slowly) comes up
+  // up to 2.5× as often. Types with fewer than 3 attempts keep normal weight.
+  let topicWeights = {};
+  function computeTopicWeights() {
+    const stats = getSkillStats();
+    topicWeights = {};
+    Object.keys(GENERATORS).forEach((k) => {
+      const st = stats[k];
+      if (!st || st.a < 3) { topicWeights[k] = 1; return; }
+      const errRate = st.e / st.a;
+      const slowRate = st.s / st.a;
+      topicWeights[k] = 1 + Math.min(1.5, errRate * 2 + slowRate);
+    });
+  }
+
+  function pickWeightedTopic(pool) {
+    const weights = pool.map((k) => topicWeights[k] || 1);
+    const total = weights.reduce((a, b) => a + b, 0);
+    let r = Math.random() * total;
+    for (let i = 0; i < pool.length; i++) {
+      r -= weights[i];
+      if (r <= 0) return pool[i];
+    }
+    return pool[pool.length - 1];
+  }
+
+  function renderQuestion(el, q) {
+    if (q.html) el.innerHTML = q.html;
+    else el.textContent = q.text;
+    el.classList.remove('fade-in');
+    void el.offsetWidth;
+    el.classList.add('fade-in');
+  }
+
+  // ===== Benchmark: fixed question-type order =====
+  // Every benchmark at a level asks the same sequence of question TYPES (fresh numbers
+  // each time), so runs are comparable. The order comes from a seeded shuffle of the
+  // level's pool, repeated in fresh seeded shuffles; no weak-spot weighting.
+  function seededRandom(seed) {
+    let a = seed >>> 0;
+    return () => {
+      a = (a + 0x6D2B79F5) >>> 0;
+      let t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function benchmarkSequence(level) {
+    const pool = POOL[level] || POOL[5];
+    const seq = [];
+    for (let cycle = 0; cycle < 8; cycle++) {
+      const rng = seededRandom(level * 1000 + cycle);
+      const deck = [...pool];
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      seq.push(...deck);
+    }
+    return seq;
+  }
+  let gameMode = 'sprint'; // 'sprint' | 'bench'
+  let benchSeq = [];
+  let benchIdx = 0;
+  const isBench = () => gameMode === 'bench';
 
   function generateQuestion() {
     const pool = POOL[gradeLevel] || POOL[5];
+    // Benchmark: next type in the fixed sequence (a repeat retries the same type).
+    const benchTopic = isBench() ? benchSeq[benchIdx++ % benchSeq.length] : null;
     let q;
     let tries = 0;
     // Try up to 20 times to avoid repeating a question already seen in this game.
     // If we somehow can't find a fresh one (e.g., very long game with a small pool), give up.
     do {
-      const topic = pick(pool);
-      q = GENERATORS[topic](gradeLevel);
+      q = makeQuestion(benchTopic || pickWeightedTopic(pool));
       tries++;
     } while (seenQuestions.has(q.text) && tries < 20);
     seenQuestions.add(q.text);
     currentQuestion = q;
-    const el = document.getElementById('question');
-    if (currentQuestion.html) {
-      el.innerHTML = currentQuestion.html;
-    } else {
-      el.textContent = currentQuestion.text;
-    }
-    el.classList.remove('fade-in');
-    void el.offsetWidth;
-    el.classList.add('fade-in');
+    renderQuestion(document.getElementById('question'), q);
     questionStartTime = performance.now();
+  }
+
+  // ===== Answer parsing (shared by the sprint and the drill) =====
+  // Returns { error } for input that should not count as an attempt, else { value }.
+  function parseAnswer(q, raw) {
+    const s = raw.trim();
+    const v = parseFloat(s);
+    if (s === '' || isNaN(v)) return { error: 'Type a number, then press Enter.' };
+    if (q.validRange) {
+      const [lo, hi] = q.validRange;
+      if (v < lo || v > hi || !Number.isInteger(v)) return { error: `Type ${lo} or ${hi}.` };
+    }
+    return { value: v };
+  }
+
+  function isCorrectAnswer(q, v) {
+    if (Number.isInteger(q.answer)) return v === q.answer;
+    // Decimal answers here are short terminating decimals (0.125, 12.5, …), so require
+    // the exact value. The tiny epsilon only absorbs floating-point noise; equivalent
+    // entries like 0.1250 still pass, but 0.1249 or 0.1259 do not.
+    return Math.abs(v - q.answer) < 1e-9;
+  }
+
+  function formatAnswer(ans) {
+    if (typeof ans === 'number' && !Number.isInteger(ans)) {
+      return Number(ans).toFixed(3).replace(/\.?0+$/, '');
+    }
+    return String(ans);
+  }
+
+  // ===== Streak multiplier =====
+  function streakMultiplier(s) {
+    if (s >= 10) return 2;
+    if (s >= 5) return 1.5;
+    return 1;
+  }
+  const pointsForStreak = (s) => Math.round(3 * streakMultiplier(s)); // 3, 5 (4.5 rounded), 6
+
+  // ===== Streak + personal-best pace bar =====
+  function updatePaceBar() {
+    const sl = document.getElementById('streak-label');
+    const mult = isBench() ? 1 : streakMultiplier(streak);
+    if (isBench()) {
+      sl.textContent = `Benchmark · streak ${streak}`;
+    } else if (streak >= 2) {
+      sl.textContent = mult > 1
+        ? `🔥 Streak ${streak} · +${pointsForStreak(streak)} each`
+        : `Streak ${streak} · bonus at 5`;
+    } else {
+      sl.textContent = `Streak ${streak}`;
+    }
+    sl.className = 'streak-label' + (mult === 2 ? ' blazing' : mult > 1 ? ' hot' : '');
+
+    const pbLabel = document.getElementById('pb-label');
+    const fill = document.getElementById('pace-fill');
+    const ghost = document.getElementById('pace-ghost');
+    if (personalBest !== null && personalBest > 0) {
+      const elapsedFrac = Math.min(1, (gameDuration - timeLeft) / gameDuration);
+      const ghostScore = personalBest * elapsedFrac;
+      const scale = Math.max(personalBest, score, 1);
+      pbLabel.textContent = isBench() ? `Best: ${personalBest} correct` : `Your best: ${personalBest}`;
+      ghost.style.display = '';
+      ghost.style.left = `${(ghostScore / scale) * 100}%`;
+      fill.style.width = `${Math.max(0, Math.min(100, (score / scale) * 100))}%`;
+      fill.classList.toggle('ahead', score >= ghostScore);
+    } else {
+      pbLabel.textContent = isBench() ? 'First benchmark at this level' : 'First run here, set your best!';
+      ghost.style.display = 'none';
+      // No target yet: fill towards a nominal 60 points (sprint) or 30 correct (benchmark).
+      const nominal = isBench() ? 30 : 60;
+      fill.style.width = `${Math.max(0, Math.min(100, (score / nominal) * 100))}%`;
+      fill.classList.add('ahead');
+    }
   }
 
   // ===== Operations list update =====
   function updateOperationsList() {
     const grade = parseInt(document.getElementById('grade-level').value);
     const labels = {
-      3: '+, −, number bonds, halves & doubles',
-      4: '+, −, ×, squares, halves & doubles',
-      5: '+, −, ×, ÷, fractions, %, fraction↔decimal↔% conversions, patterns, BODMAS, mental tricks',
-      6: 'All of Year 5–6, plus 99×, bigger squares, 2-digit ×, harder BODMAS'
+      3: '+, −, ×/÷ facts for the 2, 3, 4, 5 and 10 tables, bridging through 10, counting up, number bonds, halves & doubles',
+      4: '+, −, all ×/÷ table facts, squares, halves & doubles, bridging, balancing both sides',
+      5: '+, −, ×, ÷, fractions, %, fraction↔decimal↔% conversions, patterns, BODMAS, ×11, ×25, common factors, balancing',
+      6: 'All of Year 5–6, plus 99×, bigger squares, 2-digit ×, harder BODMAS, ×11 with carrying'
     };
     document.getElementById('operations-list').textContent = labels[grade] || labels[5];
+  }
+
+  // Show the duration picker and rules that match the chosen mode.
+  function updateModeUI() {
+    const bench = document.getElementById('game-mode').value === 'bench';
+    document.getElementById('duration-field').style.display = bench ? 'none' : '';
+    document.querySelectorAll('.sprint-only').forEach((el) => { el.style.display = bench ? 'none' : ''; });
+    document.querySelectorAll('.bench-only').forEach((el) => { el.style.display = bench ? '' : 'none'; });
   }
 
   // ===== Game flow =====
   function startGame() {
     cancelWrongAnswerPause();
+    primeAudio(); // unlock audio while we're inside the Start click gesture
     playerName = document.getElementById('player-name').value.trim() || 'Player';
     gradeLevel = parseInt(document.getElementById('grade-level').value);
-    gameDuration = parseInt(document.getElementById('game-duration').value);
+    gameMode = document.getElementById('game-mode').value === 'bench' ? 'bench' : 'sprint';
+    // The benchmark is always 60 seconds so every run is comparable.
+    gameDuration = isBench() ? 60 : parseInt(document.getElementById('game-duration').value);
     timeLeft = gameDuration;
 
     score = 0;
@@ -1199,19 +1860,31 @@
     totalAnswered = 0;
     mistakes = [];
     responseTimes = [];
+    answerLog = [];
+    slowWins = [];
+    streak = 0;
+    bestStreak = 0;
     seenQuestions = new Set();
+    if (isBench()) {
+      // Pace target = best benchmark correct count at this level; fixed question order.
+      const hist = getBenchHistory(gradeLevel);
+      personalBest = hist.length ? Math.max(...hist.map((r) => r.c)) : null;
+      benchSeq = benchmarkSequence(gradeLevel);
+      benchIdx = 0;
+    } else {
+      personalBest = getPersonalBest(gradeLevel, gameDuration);
+      computeTopicWeights();
+    }
+    document.getElementById('score-label').textContent = isBench() ? 'Correct' : 'Score';
 
     updateScoreDisplay();
     updateTimerDisplay();
+    updatePaceBar();
     document.getElementById('feedback').textContent = '';
     document.getElementById('feedback').className = 'feedback';
     document.getElementById('answer').value = '';
 
-    document.getElementById('intro-screen').style.display = 'none';
-    document.getElementById('game-screen').style.display = 'block';
-    document.getElementById('result-screen').style.display = 'none';
-    document.getElementById('review-screen').style.display = 'none';
-    document.getElementById('leaderboard-screen').style.display = 'none';
+    showScreen('game-screen');
 
     updateSoundUI();
     generateQuestion();
@@ -1219,7 +1892,14 @@
 
     clearInterval(timerInterval);
     gameStartedAt = Date.now();
-    timerInterval = setInterval(updateTimer, 1000);
+    gameRunning = true;
+    // Tick 4×/second so the game ends within ~¼ s of the deadline (display still shows whole seconds).
+    timerInterval = setInterval(updateTimer, 250);
+  }
+
+  // True once the wall-clock deadline has passed, even if the timer callback hasn't run yet.
+  function timeIsUp() {
+    return Date.now() - gameStartedAt >= gameDuration * 1000;
   }
 
   function updateTimerDisplay() {
@@ -1233,7 +1913,15 @@
     const elapsed = Math.floor((Date.now() - gameStartedAt) / 1000);
     timeLeft = Math.max(0, gameDuration - elapsed);
     updateTimerDisplay();
-    if (timeLeft <= 0) endGame();
+    updatePaceBar();
+    if (timeIsUp()) endGame();
+  }
+
+  const SCREENS = ['intro-screen', 'game-screen', 'result-screen', 'review-screen', 'drill-screen', 'leaderboard-screen'];
+  function showScreen(id) {
+    SCREENS.forEach((s) => {
+      document.getElementById(s).style.display = (s === id) ? 'block' : 'none';
+    });
   }
 
   // ===== Init (single DOMContentLoaded handler) =====
@@ -1248,6 +1936,8 @@
     }
     // Operations list updates with level
     document.getElementById('grade-level').addEventListener('change', updateOperationsList);
+    document.getElementById('game-mode').addEventListener('change', updateModeUI);
+    updateModeUI();
     updateOperationsList();
     // Load saved sound preference
     loadSoundPref();
@@ -1255,76 +1945,77 @@
     document.getElementById('answer').addEventListener('keydown', (e) => {
       if (e.key === 'Enter') { e.preventDefault(); checkAnswer(); }
     });
+    document.getElementById('drill-answer').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); checkDrill(); }
+    });
+    // "Try 3 like this" buttons on review cards (delegated; cards are re-rendered)
+    document.getElementById('mistake-list').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-drill]');
+      if (btn) startDrill(btn.dataset.drill, btn.dataset.topic);
+    });
   });
 
   function checkAnswer() {
     // Defensive guard: ignore submissions while we're in the wrong-answer pause.
-    if (awaitingNext) return;
+    if (awaitingNext || !gameRunning) return;
+    // An answer sent after the deadline doesn't count, even if the timer tick is late
+    // (e.g. a throttled background tab). End the game instead.
+    if (timeIsUp()) { updateTimer(); return; }
 
     const inputEl = document.getElementById('answer');
     const submitBtn = document.getElementById('submit-btn');
     const userInput = inputEl.value.trim();
-    const userAnswer = parseFloat(userInput);
     const feedback = document.getElementById('feedback');
 
-    if (userInput === '' || isNaN(userAnswer)) {
-      feedback.textContent = 'Type a number, then press Enter.';
+    const parsed = parseAnswer(currentQuestion, userInput);
+    if (parsed.error) {
+      feedback.textContent = parsed.error;
       feedback.className = 'feedback muted pulse';
       return;
     }
 
-    // Validity for choice questions (e.g., fraction compare)
-    if (currentQuestion.validRange) {
-      const [lo, hi] = currentQuestion.validRange;
-      if (userAnswer < lo || userAnswer > hi || !Number.isInteger(userAnswer)) {
-        feedback.textContent = `Type ${lo} or ${hi}.`;
-        feedback.className = 'feedback muted pulse';
-        return;
-      }
-    }
-
     const elapsed = performance.now() - questionStartTime;
     responseTimes.push(elapsed);
-
     totalAnswered++;
+
     const correctAns = currentQuestion.answer;
-    let isCorrect;
-    if (Number.isInteger(correctAns)) {
-      isCorrect = userAnswer === correctAns;
-    } else {
-      // Tight tolerance for decimal answers — 0.124 should NOT pass for 0.125.
-      isCorrect = Math.abs(userAnswer - correctAns) < 0.001;
-    }
+    const isCorrect = isCorrectAnswer(currentQuestion, parsed.value);
+    answerLog.push({ q: currentQuestion, userAnswer: userInput, isCorrect, ms: elapsed });
 
     if (isCorrect) {
-      score += 3;
+      streak++;
+      bestStreak = Math.max(bestStreak, streak);
       correctAnswers++;
-      feedback.textContent = `✓ Correct  (+3)`;
+      if (isBench()) {
+        score = correctAnswers; // benchmark counts correct answers only, no bonuses
+        feedback.textContent = '✓ Correct';
+      } else {
+        const pts = pointsForStreak(streak);
+        score += pts;
+        const bonusNote = pts > 3 ? ` · 🔥 ${streak} in a row` : '';
+        feedback.textContent = `✓ Correct  (+${pts}${bonusNote})`;
+      }
       feedback.className = 'feedback correct pulse';
+      playAnswerSound(true, streak);
       updateScoreDisplay();
+      updatePaceBar();
       inputEl.value = '';
       // Snappy: next question immediately
       generateQuestion();
       inputEl.focus();
     } else {
-      score -= 1;
+      const lostStreak = streak;
+      streak = 0;
+      if (!isBench()) score -= 1;
       incorrectAnswers++;
-      // Record mistake
-      mistakes.push({
-        text: currentQuestion.text,
-        html: currentQuestion.html || null,
-        userAnswer: userInput,
-        correctAnswer: correctAns,
-        tip: currentQuestion.tip,
-        topic: currentQuestion.topic,
-      });
-      let displayCorrect = correctAns;
-      if (typeof displayCorrect === 'number' && !Number.isInteger(displayCorrect)) {
-        displayCorrect = Number(displayCorrect).toFixed(2).replace(/\.?0+$/, '');
-      }
-      feedback.innerHTML = `✗ You wrote <strong>${escapeHtml(userInput)}</strong>. Answer was <strong>${displayCorrect}</strong>  (−1)`;
+      mistakes.push({ q: currentQuestion, userAnswer: userInput });
+      playAnswerSound(false);
+      const streakNote = lostStreak >= 5 ? ` · streak of ${lostStreak} ended` : '';
+      const penalty = isBench() ? (streakNote ? `  (${streakNote.slice(3)})` : '') : `  (−1${streakNote})`;
+      feedback.innerHTML = `✗ You wrote <strong>${escapeHtml(userInput)}</strong>. Answer was <strong>${formatAnswer(correctAns)}</strong>${penalty}`;
       feedback.className = 'feedback incorrect pulse';
       updateScoreDisplay();
+      updatePaceBar();
       inputEl.value = '';
       // Hold briefly so the wrong answer registers — disable input AND submit, track timeout.
       awaitingNext = true;
@@ -1350,32 +2041,71 @@
     return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   }
 
+  // "Slow" is relative to this player's own pace this game, with a 4-second floor,
+  // so quick players still get speed tips and slower players aren't flooded with them.
+  function slowThresholdMs() {
+    if (responseTimes.length === 0) return Infinity;
+    const sorted = [...responseTimes].sort((a, b) => a - b);
+    const median = sorted[Math.floor(sorted.length / 2)];
+    return Math.max(4000, median * 1.5);
+  }
+
+  function updateSkillStats(slowMs) {
+    if (answerLog.length === 0) return;
+    const stats = getSkillStats();
+    answerLog.forEach(({ q, isCorrect, ms }) => {
+      if (!q.gen) return;
+      const st = stats[q.gen] || (stats[q.gen] = { a: 0, e: 0, s: 0 });
+      st.a++;
+      if (!isCorrect) st.e++;
+      else if (ms >= slowMs) st.s++;
+      if (st.a > 40) {
+        st.a = Math.round(st.a / 2);
+        st.e = Math.round(st.e / 2);
+        st.s = Math.round(st.s / 2);
+      }
+    });
+    saveSkillStats(stats);
+  }
+
   function endGame() {
+    if (!gameRunning) return; // never finish (and save) the same game twice
+    gameRunning = false;
     clearInterval(timerInterval);
     cancelWrongAnswerPause();
 
     const totalSecs = gameDuration;
     const totalMin = totalSecs / 60;
-    const qpm = totalMin > 0 ? (totalAnswered / totalMin) : 0;
+    const qpm = totalMin > 0 ? (totalAnswered / totalMin) : 0;     // attempts per minute
+    const cpm = totalMin > 0 ? (correctAnswers / totalMin) : 0;    // correct per minute
     const avgMs = responseTimes.length > 0
       ? responseTimes.reduce((a, b) => a + b, 0) / responseTimes.length
       : 0;
     const accuracy = totalAnswered > 0 ? Math.round((correctAnswers / totalAnswered) * 100) : 0;
 
+    // Slow wins: up to 3 of the slowest correct answers.
+    const slowMs = slowThresholdMs();
+    slowWins = answerLog
+      .filter((e) => e.isCorrect && e.ms >= slowMs)
+      .sort((a, b) => b.ms - a.ms)
+      .slice(0, 3);
+    updateSkillStats(slowMs);
+
     const finalScoreEl = document.getElementById('final-score');
-    finalScoreEl.textContent = score;
-    finalScoreEl.classList.toggle('negative', score < 0);
+    finalScoreEl.textContent = isBench() ? correctAnswers : score;
+    finalScoreEl.classList.toggle('negative', !isBench() && score < 0);
+    document.getElementById('final-unit').style.display = isBench() ? 'block' : 'none';
     document.getElementById('correct-count').textContent = correctAnswers;
     document.getElementById('incorrect-count').textContent = incorrectAnswers;
     document.getElementById('total-count').textContent = totalAnswered;
     document.getElementById('accuracy').textContent = accuracy + '%';
-    document.getElementById('qpm').textContent = qpm.toFixed(1);
+    document.getElementById('qpm').textContent = cpm.toFixed(1);
     document.getElementById('avg-time').textContent = fmtTime(avgMs);
 
-    // Verdict (uses accuracy + qpm, not raw score)
+    // Verdict (uses accuracy + correct per minute, not raw score)
     let verdict;
     if (totalAnswered === 0) verdict = `${playerName}, give it another go!`;
-    else if (accuracy >= 90 && qpm >= 12) verdict = `${playerName}, that was lightning. ⚡`;
+    else if (accuracy >= 90 && cpm >= 12) verdict = `${playerName}, that was lightning. ⚡`;
     else if (accuracy >= 90) verdict = `${playerName}, ${accuracy}% accuracy — outstanding!`;
     else if (accuracy >= 75) verdict = `Nice work, ${playerName}. Solid run.`;
     else if (accuracy >= 50) verdict = `Good effort, ${playerName}. Review the mistakes.`;
@@ -1384,91 +2114,308 @@
 
     const levelLabel = ({3:'Easy', 4:'Medium', 5:'Hard', 6:'Extreme'})[gradeLevel];
     const durLabel = (gameDuration / 60) + ' min';
-    document.getElementById('final-meta').textContent = `${levelLabel} · ${durLabel}`;
+    const streakLabel = bestStreak >= 3 ? ` · best streak ${bestStreak}` : '';
+    const pbNote = document.getElementById('pb-note');
+    const historyEl = document.getElementById('bench-history');
 
-    // Save to leaderboard
-    const entry = {
-      name: playerName,
-      score,
-      accuracy,
-      qpm: Number(qpm.toFixed(1)),
-      total: totalAnswered,
-      date: new Date().toISOString(),
-    };
-    lastNewLeaderboardIdx = recordScore(gradeLevel, gameDuration, entry);
+    if (isBench()) {
+      document.getElementById('final-meta').textContent =
+        `Benchmark · ${levelLabel} · ${accuracy}% accuracy (${correctAnswers} of ${totalAnswered})`;
+      const prevHist = getBenchHistory(gradeLevel);
+      const prev = prevHist[prevHist.length - 1] || null;
+      const prevBest = personalBest; // best correct count before this run
+      let hist = prevHist;
+      if (totalAnswered === 0) {
+        pbNote.textContent = 'Nothing answered, so this run wasn\'t saved.';
+      } else {
+        hist = saveBenchRun(gradeLevel, { t: new Date().toISOString(), c: correctAnswers, n: totalAnswered });
+        if (!prev) {
+          pbNote.textContent = 'First benchmark saved. Repeat it every few days to track progress.';
+        } else {
+          const diff = correctAnswers - prev.c;
+          const prevAcc = prev.n > 0 ? Math.round((prev.c / prev.n) * 100) : 0;
+          const change = diff > 0 ? `▲ ${diff} more correct than last time`
+            : diff < 0 ? `▼ ${-diff} fewer correct than last time`
+            : 'Same number correct as last time';
+          const best = prevBest !== null && correctAnswers > prevBest ? ' · 🎉 New benchmark best!' : '';
+          pbNote.textContent = `${change} (last time: ${prev.c} correct, ${prevAcc}% accuracy)${best}`;
+        }
+      }
+      renderBenchHistory(hist, levelLabel);
+      historyEl.style.display = hist.length ? 'block' : 'none';
+      // The leaderboard ranks sprint scores only.
+      document.getElementById('results-lb-btn').style.display = 'none';
+      document.getElementById('result-buttons').style.gridTemplateColumns = '1fr';
+      lastNewLeaderboardIdx = -1;
+    } else {
+      document.getElementById('final-meta').textContent = `${levelLabel} · ${durLabel}${streakLabel}`;
+      historyEl.style.display = 'none';
+      document.getElementById('results-lb-btn').style.display = '';
+      document.getElementById('result-buttons').style.gridTemplateColumns = '';
 
-    // Disable review button if no mistakes
+      // Personal best (per player name, level and duration)
+      if (totalAnswered > 0 && score > 0 && (personalBest === null || score > personalBest)) {
+        setPersonalBest(gradeLevel, gameDuration, score);
+        pbNote.textContent = personalBest === null
+          ? '🎉 Personal best set! Beat it next time.'
+          : `🎉 New personal best! (previous: ${personalBest})`;
+      } else if (personalBest !== null) {
+        pbNote.textContent = `Your best here: ${personalBest}`;
+      } else {
+        pbNote.textContent = '';
+      }
+
+      // Save to leaderboard
+      const entry = {
+        name: playerName,
+        score,
+        accuracy,
+        qpm: Number(qpm.toFixed(1)),
+        cpm: Number(cpm.toFixed(1)),
+        total: totalAnswered,
+        date: new Date().toISOString(),
+      };
+      // Only runs with at least one attempt go on the board — an idle run (score 0)
+      // shouldn't outrank a student who tried and scored −1.
+      lastNewLeaderboardIdx = totalAnswered > 0 ? recordScore(gradeLevel, gameDuration, entry) : -1;
+    }
+
+    // Review button: mistakes + slow wins
     const reviewBtn = document.getElementById('review-btn');
-    if (mistakes.length === 0) {
-      reviewBtn.textContent = 'No mistakes 🏆';
+    const reviewCount = mistakes.length + slowWins.length;
+    if (reviewCount === 0) {
+      reviewBtn.textContent = totalAnswered > 0 ? 'Flawless & fast 🏆' : 'Nothing to review';
       reviewBtn.disabled = true;
       reviewBtn.style.opacity = '0.5';
       reviewBtn.style.cursor = 'default';
     } else {
-      reviewBtn.textContent = `Review mistakes (${mistakes.length})`;
+      reviewBtn.textContent = `Review & speed tips (${reviewCount})`;
       reviewBtn.disabled = false;
       reviewBtn.style.opacity = '1';
       reviewBtn.style.cursor = 'pointer';
     }
 
-    document.getElementById('game-screen').style.display = 'none';
-    document.getElementById('result-screen').style.display = 'block';
-    document.getElementById('review-screen').style.display = 'none';
-    document.getElementById('leaderboard-screen').style.display = 'none';
-
+    showScreen('result-screen');
     playEndSound(score);
   }
 
+  // Bar chart of the last 10 benchmark runs (correct per minute). The latest run is
+  // highlighted; only the latest and best bars carry a value label; every bar has a
+  // hover/focus tooltip, and a screen-reader table holds the same data.
+  function renderBenchHistory(list, levelLabel) {
+    const el = document.getElementById('bench-history');
+    const runs = list.slice(-10);
+    if (runs.length === 0) { el.innerHTML = ''; return; }
+    const n = runs.length;
+    const max = Math.max(1, ...runs.map((r) => r.c));
+    let bestIdx = 0;
+    runs.forEach((r, i) => { if (r.c >= runs[bestIdx].c) bestIdx = i; }); // latest of equal bests
+    const fmtDate = (t) => new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+    const acc = (r) => (r.n > 0 ? Math.round((r.c / r.n) * 100) : 0);
+
+    const cols = runs.map((r, i) => {
+      const h = (r.c / max) * 100;
+      const latest = i === n - 1;
+      const showVal = latest || i === bestIdx;
+      const tipAlign = n > 2 && i === 0 ? ' tip-left' : n > 2 && i === n - 1 ? ' tip-right' : '';
+      const tip = `${fmtDate(r.t)}${latest ? ' (this run)' : ''} · ${r.c} correct · ${acc(r)}% accuracy`;
+      return `
+        <div class="bh-col${latest ? ' is-latest' : ''}${tipAlign}" tabindex="0" aria-label="${escapeHtml(tip)}">
+          ${showVal ? `<span class="bh-val" style="bottom:calc(${h}% + 4px)">${r.c}</span>` : ''}
+          <div class="bh-bar" style="height:${h}%"></div>
+          <span class="bh-tip" style="bottom:calc(${h}% + 24px)">${escapeHtml(tip)}</span>
+        </div>`;
+    }).join('');
+    const axis = runs.map((r, i) =>
+      `<span>${i === 0 || i === n - 1 ? escapeHtml(fmtDate(r.t)) : ''}</span>`).join('');
+    const rows = runs.map((r) =>
+      `<tr><td>${escapeHtml(fmtDate(r.t))}</td><td>${r.c}</td><td>${r.n}</td><td>${acc(r)}%</td></tr>`).join('');
+
+    el.innerHTML = `
+      <div class="bh-title">
+        <span>Your last ${n === 1 ? 'benchmark' : n + ' benchmarks'} · ${escapeHtml(levelLabel)}</span>
+        <span>Best: ${runs[bestIdx].c} correct</span>
+      </div>
+      <div class="bh-plot" aria-hidden="true">${cols}</div>
+      <div class="bh-axis" aria-hidden="true">${axis}</div>
+      <table class="sr-only">
+        <caption>Recent benchmark runs, correct answers per minute</caption>
+        <tr><th>Date</th><th>Correct</th><th>Attempted</th><th>Accuracy</th></tr>
+        ${rows}
+      </table>`;
+  }
+
+  function reviewCardHtml(entry, kind) {
+    const q = entry.q;
+    const qHtml = q.reviewHtml || q.html || escapeHtml(q.text);
+    const drillBtn = q.gen
+      ? `<div class="card-actions"><button class="secondary small" data-drill="${q.gen}" data-topic="${q.topic || ''}">⚡ Try 3 like this</button></div>`
+      : '';
+    if (kind === 'mistake') {
+      return `
+        <div class="mistake-card is-mistake">
+          <div class="mistake-q">${qHtml}</div>
+          <div class="mistake-line">You wrote: <span class="you">${escapeHtml(entry.userAnswer)}</span></div>
+          <div class="mistake-line">Correct: <span class="correct">${escapeHtml(formatAnswer(q.answer))}</span></div>
+          <div class="mistake-tip"><strong>💡 Speed tip:</strong> ${escapeHtml(q.tip)}</div>
+          ${drillBtn}
+        </div>`;
+    }
+    return `
+      <div class="mistake-card is-slow">
+        <div class="card-head">
+          <div class="mistake-q">${qHtml}</div>
+          <span class="time-pill">took ${fmtTime(entry.ms)}</span>
+        </div>
+        <div class="mistake-line">Your answer: <span class="correct">${escapeHtml(entry.userAnswer)}</span> ✓</div>
+        <div class="mistake-tip"><strong>💡 Faster way:</strong> ${escapeHtml(q.tip)}</div>
+        ${drillBtn}
+      </div>`;
+  }
+
   function showMistakeReview() {
-    if (mistakes.length === 0) return;
+    if (mistakes.length + slowWins.length === 0) return;
     leaderboardOrigin = 'result';
-    const list = document.getElementById('mistake-list');
-    list.innerHTML = '';
-    mistakes.forEach((m, i) => {
-      const card = document.createElement('div');
-      card.className = 'mistake-card';
-      let displayCorrect = m.correctAnswer;
-      if (typeof displayCorrect === 'number' && !Number.isInteger(displayCorrect)) {
-        displayCorrect = Number(displayCorrect).toFixed(2).replace(/\.?0+$/, '');
-      }
-      // For review cards, render rich HTML if available — but compact the
-      // fraction-compare layout (choice cards would be oversized in a list).
-      let qHtml;
-      if (m.topic === 'fraction-compare') {
-        // Pull numerators/denominators back out of the plain text fallback.
-        const match = m.text.match(/\((\d+)\)\s*(\d+)\/(\d+)\s*\(\d+\)\s*(\d+)\/(\d+)/);
-        if (match) {
-          const [, , an, ad, bn, bd] = match;
-          qHtml = `Bigger? (1) ${frac(an, ad)} &nbsp; (2) ${frac(bn, bd)}`;
-        } else {
-          qHtml = escapeHtml(m.text);
-        }
-      } else if (m.html) {
-        qHtml = m.html;
-      } else {
-        qHtml = escapeHtml(m.text);
-      }
-      card.innerHTML = `
-        <div class="mistake-q">${qHtml}</div>
-        <div class="mistake-line">You wrote: <span class="you">${escapeHtml(m.userAnswer)}</span></div>
-        <div class="mistake-line">Correct: <span class="correct">${escapeHtml(String(displayCorrect))}</span></div>
-        <div class="mistake-tip"><strong>💡 Speed tip:</strong> ${escapeHtml(m.tip)}</div>
-      `;
-      list.appendChild(card);
-    });
-    document.getElementById('result-screen').style.display = 'none';
-    document.getElementById('review-screen').style.display = 'block';
-    document.getElementById('leaderboard-screen').style.display = 'none';
+    const parts = [];
+    if (mistakes.length > 0) {
+      parts.push(`<div class="review-section-title">Mistakes (${mistakes.length})</div>`);
+      mistakes.forEach((m) => parts.push(reviewCardHtml(m, 'mistake')));
+    }
+    if (slowWins.length > 0) {
+      parts.push(`<div class="review-section-title">Slow wins: right, but there's a faster way</div>`);
+      slowWins.forEach((s) => parts.push(reviewCardHtml(s, 'slow')));
+    }
+    document.getElementById('mistake-list').innerHTML = parts.join('');
+    showScreen('review-screen');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  // ===== "Try 3 like this" drill =====
+  let drillGen = null;
+  let drillTopic = '';       // sub-skill within the generator (e.g. 'fractions-of' vs 'fractions-equiv')
+  let drillQs = [];
+  let drillIdx = 0;
+  let drillMisses = 0;       // wrong tries on the current drill question
+  let drillRevealed = false; // answer shown after 2 misses; next Enter moves on
+  let drillFirstTry = 0;     // questions right on the first try
+  let drillAdvanceTimer = null;
+
+  function startDrill(genKey, topic) {
+    if (!GENERATORS[genKey]) return;
+    clearTimeout(drillAdvanceTimer);
+    drillAdvanceTimer = null;
+    drillGen = genKey;
+    drillTopic = topic || '';
+    drillQs = [];
+    const seen = new Set();
+    // Some generators produce several sub-skills; keep only the one that was missed.
+    const sameSkill = (q) => !drillTopic || q.topic === drillTopic;
+    for (let t = 0; drillQs.length < 3 && t < 200; t++) {
+      const q = makeQuestion(genKey);
+      if (sameSkill(q) && !seen.has(q.text)) { seen.add(q.text); drillQs.push(q); }
+    }
+    for (let t = 0; drillQs.length < 3 && t < 200; t++) {
+      const q = makeQuestion(genKey);
+      if (sameSkill(q)) drillQs.push(q); // allow repeats rather than switch skill
+    }
+    while (drillQs.length < 3) drillQs.push(makeQuestion(genKey));
+    drillIdx = 0;
+    drillFirstTry = 0;
+    document.getElementById('drill-title').textContent =
+      `Try 3: ${SUBTOPIC_NAMES[drillTopic] || TOPIC_NAMES[genKey] || 'Practice'}`;
+    document.getElementById('drill-active').style.display = 'block';
+    document.getElementById('drill-finished').style.display = 'none';
+    document.getElementById('drill-back').style.display = 'block';
+    showScreen('drill-screen');
+    renderDrill();
+  }
+
+  function renderDrill() {
+    drillMisses = 0;
+    drillRevealed = false;
+    const q = drillQs[drillIdx];
+    document.getElementById('drill-progress').textContent = `${drillIdx + 1} of 3`;
+    renderQuestion(document.getElementById('drill-question'), q);
+    const inputEl = document.getElementById('drill-answer');
+    inputEl.value = '';
+    inputEl.disabled = false;
+    document.getElementById('drill-submit').textContent = 'Check';
+    const fb = document.getElementById('drill-feedback');
+    fb.textContent = '';
+    fb.className = 'feedback';
+    inputEl.focus();
+  }
+
+  function checkDrill() {
+    if (drillAdvanceTimer) return;
+    if (drillRevealed) { nextDrill(); return; }
+    const q = drillQs[drillIdx];
+    const inputEl = document.getElementById('drill-answer');
+    const fb = document.getElementById('drill-feedback');
+    const parsed = parseAnswer(q, inputEl.value);
+    if (parsed.error) {
+      fb.textContent = parsed.error;
+      fb.className = 'feedback muted pulse';
+      return;
+    }
+    if (isCorrectAnswer(q, parsed.value)) {
+      if (drillMisses === 0) drillFirstTry++;
+      playAnswerSound(true, drillIdx + 3);
+      fb.textContent = '✓ Spot on!';
+      fb.className = 'feedback correct pulse';
+      inputEl.disabled = true;
+      drillAdvanceTimer = setTimeout(() => {
+        drillAdvanceTimer = null;
+        nextDrill();
+      }, 650);
+      return;
+    }
+    drillMisses++;
+    playAnswerSound(false);
+    if (drillMisses === 1) {
+      fb.textContent = 'Not quite. Have another go.';
+      fb.className = 'feedback incorrect pulse';
+      inputEl.select();
+    } else {
+      drillRevealed = true;
+      fb.innerHTML = `Answer: <strong>${escapeHtml(formatAnswer(q.answer))}</strong><br>💡 ${escapeHtml(q.tip)}`;
+      fb.className = 'feedback muted pulse';
+      inputEl.value = '';
+      document.getElementById('drill-submit').textContent = 'Next →';
+      inputEl.focus();
+    }
+  }
+
+  function nextDrill() {
+    drillIdx++;
+    if (drillIdx >= drillQs.length) finishDrill();
+    else renderDrill();
+  }
+
+  function finishDrill() {
+    document.getElementById('drill-active').style.display = 'none';
+    document.getElementById('drill-back').style.display = 'none';
+    document.getElementById('drill-finished').style.display = 'block';
+    document.getElementById('drill-progress').textContent = 'Done';
+    document.getElementById('drill-summary').textContent = drillFirstTry === 3
+      ? 'All 3 right first time. Strategy locked in! 🎉'
+      : `${drillFirstTry} of 3 right first time. Try 3 more to lock it in.`;
+  }
+
+  function backToReview() {
+    clearTimeout(drillAdvanceTimer);
+    drillAdvanceTimer = null;
+    showScreen('review-screen');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ===== Leaderboard =====
   function showLeaderboardFromIntro() {
     leaderboardOrigin = 'intro';
     // Use the currently-selected level/duration from intro so we open a relevant board
     gradeLevel = parseInt(document.getElementById('grade-level').value);
     gameDuration = parseInt(document.getElementById('game-duration').value);
     showLeaderboard();
-    document.getElementById('intro-screen').style.display = 'none';
   }
 
   function showLeaderboard() {
@@ -1490,9 +2437,7 @@
     lvlSel.value = String(gradeLevel);
     durSel.value = String(gameDuration);
     renderLeaderboard();
-    document.getElementById('result-screen').style.display = 'none';
-    document.getElementById('review-screen').style.display = 'none';
-    document.getElementById('leaderboard-screen').style.display = 'block';
+    showScreen('leaderboard-screen');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -1517,7 +2462,7 @@
           <span class="lb-rank">${i + 1}</span>
           <div>
             <div class="lb-name">${escapeHtml(e.name)}</div>
-            <div class="lb-meta">${e.accuracy}% · ${e.qpm}/min · ${date}</div>
+            <div class="lb-meta">${e.accuracy}% · ${e.cpm !== undefined ? e.cpm + ' correct/min' : e.qpm + '/min'} · ${date}</div>
           </div>
           <span class="lb-score">${e.score}</span>
         `;
@@ -1528,13 +2473,11 @@
   }
 
   function backToResult() {
-    document.getElementById('review-screen').style.display = 'none';
-    document.getElementById('leaderboard-screen').style.display = 'none';
     if (leaderboardOrigin === 'intro') {
-      document.getElementById('intro-screen').style.display = 'block';
+      showScreen('intro-screen');
       leaderboardOrigin = 'result';
     } else {
-      document.getElementById('result-screen').style.display = 'block';
+      showScreen('result-screen');
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -1542,10 +2485,7 @@
   function resetGame() {
     cancelWrongAnswerPause();
     lastNewLeaderboardIdx = -1;
-    document.getElementById('result-screen').style.display = 'none';
-    document.getElementById('review-screen').style.display = 'none';
-    document.getElementById('leaderboard-screen').style.display = 'none';
-    document.getElementById('intro-screen').style.display = 'block';
+    showScreen('intro-screen');
     document.getElementById('player-name').focus();
   }
   </script>
